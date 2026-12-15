@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="在浏览器中打开你的 Flash 游戏副本，以 16∶9 游玩。">
+<title>陽射しの中のリアル · 16∶9</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="wide.css">
+<div id="viewport">
+  <main id="screen">
+    <canvas id="extension" width="1600" height="900" aria-hidden="true"></canvas>
+    <div id="movie"></div>
+    <section id="setup" aria-labelledby="title">
+      <div id="setup-panel">
+        <h1 id="title" lang="ja">陽射しの中のリアル</h1>
+        <p class="subtitle">16∶9 宽屏播放器</p>
+        <p id="folder-help">请选择包含 <code>game_start.exe</code> 和 <code>data</code> 的原版文件夹。文件只在当前浏览器中读取。</p>
+        <input type="file" id="game-folder" webkitdirectory aria-describedby="folder-help">
+        <button id="start" type="button">选择原版文件夹</button>
+        <p id="status" role="status" hidden></p>
+      </div>
+    </section>
+    <button id="fullscreen" type="button" aria-label="切换全屏" title="切换全屏" hidden>⛶</button>
+  </main>
+</div>
+<script src="ruffle/ruffle.js"></script>
+<script type="module" src="wide.js"></script>
+</html>

@@ -1,0 +1,59 @@
+:root {
+  color-scheme: dark;
+  font-family: Inter, "Microsoft YaHei UI", sans-serif;
+  background: #100f0e;
+  color: #f6f1e6;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+#viewport {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  background: #100f0e;
+}
+#screen {
+  width: min(100vw, calc(100dvh * 16 / 9));
+  aspect-ratio: 16 / 9;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: #100f0e;
+}
+#extension, #movie { position: absolute; inset: 0; }
+#extension { width: 100%; height: 100%; }
+#movie { left: 50%; right: auto; width: 75%; transform: translateX(-50%); }
+ruffle-player { display: block; width: 100%; height: 100%; }
+#setup {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-items: center;
+  padding: clamp(1.25rem, 5vw, 5.5rem);
+  overflow: auto;
+  background: linear-gradient(90deg, #171b18 6%, #171b18eb 40%, #171b1833 100%),
+    #4b4a38 url("backgrounds/day1-entry.png") center / cover;
+}
+#setup-panel { max-width: 34rem; }
+h1 { font: 500 clamp(1.6rem, 4vw, 3.8rem) / 1.15 "Yu Mincho", serif; margin: 0; }
+.subtitle { margin: .7rem 0 1.4rem; color: #e4cb96; }
+#folder-help { max-width: 32ch; color: #dddcd0; line-height: 1.7; }
+#folder-help code { white-space: nowrap; }
+#game-folder { display: none; }
+#status { color: #f2dab7; margin-bottom: 0; line-height: 1.5; }
+button {
+  background: #e7d5a5;
+  color: #24251c;
+  border: 0;
+  border-radius: 4px;
+  padding: .7rem 1rem;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+button:hover { background: #f4e0b1; }
+button:disabled { opacity: .65; cursor: progress; }
+button:focus-visible { outline: 2px solid #f3cc85; outline-offset: 3px; }
+#fullscreen { position: absolute; top: .65rem; right: .65rem; padding: .35rem .65rem; font: 1.15rem system-ui; background: #dce4f3; color: #20314d; }
+#screen:has(#setup:not([hidden])) { min-height: min(26rem, 100dvh); }
+[hidden] { display: none !important; }
